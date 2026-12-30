@@ -10,33 +10,76 @@
 <body>
   <main>
     <h1>Native SSH Terminal Support</h1>
-    <p>Native SSH Terminal connects directly to SSH servers you configure. Carranza Technologies does not provide or administer an SSH server account.</p>
+    <p>This page describes version 1.3. In version 1.2, new connections after the trial need Permanent Unlock. Update the app to use one direct SSH host free.</p>
+    <p>Native SSH Terminal connects to your own SSH server from iPhone or iPad. Carranza Technologies LLC does not provide or manage server accounts. You can connect to one direct SSH host without starting a trial.</p>
 
     <h2>Trial, unlock, and restore</h2>
-    <p>Download is free. Have your SSH server ready, then open Settings &gt; Trial &amp; Purchase Status and choose Start 7-day Trial. Confirm My SSH Server Is Ready — Start Trial and complete Apple&#x27;s acquisition flow. Your seven days begin with the original verified Apple acquisition, not your first connection. After expiry, new SSH connections and reconnects require the optional $0.99 Permanent Unlock (U.S.), a separate one-time purchase. There is no subscription or automatic charge. Expiry itself does not interrupt an active session or erase hosts, keys, settings, or scrollback. For an existing purchase, use Restore Purchases with the same Apple Account; restoring or reinstalling does not restart the trial. If access needs verification, use Retry Verification and Offers or Restore Purchases rather than repurchasing to recover access. Contact alfredo@carranza.tech if the problem persists; never send passwords or private keys.</p>
+    <p><strong>Free forever:</strong> Use the full SSH terminal on one direct host, including keys, snippets, themes, tmux and iPhone Duo layouts. On the outer screen, use the key column beside the terminal. Customize it in <strong>Settings &gt; Terminal &gt; Cover Screen Keys</strong>. All security features, nearby discovery and notifications are free. If you have several hosts, open <strong>Settings &gt; Purchases &gt; Choose your free host</strong>. To switch, tap <strong>Change free host</strong> when available. Select a host, tap <strong>Choose</strong>, then <strong>Confirm</strong>. You can switch once every 30 days. Changing the address, port or username counts as a switch. If you delete the free host, you can choose another.</p>
+    <p><strong>Permanent Unlock:</strong> A one-time purchase adds unlimited hosts, Screen Sharing, Files (SFTP), side-by-side views, Mosh, port forwarding, jump hosts and optional iCloud sync. If you bought Permanent Unlock before 1.3, you already have everything.</p>
+    <p><strong>Trial:</strong> When your server is ready, open <strong>Settings &gt; Purchases &gt; Start 7-day Trial</strong>. Confirm that your server is ready and complete Apple's prompt. All features are available for seven days from your first verified acquisition of the trial, not the first connection. There's no subscription or automatic charge. When the trial ends, you can still connect to one host over direct SSH. Switch off Mosh and remove forwards and the jump host for that connection. Active sessions continue, and you keep your hosts, keys, settings and scrollback.</p>
+    <p><strong>Restore:</strong> In <strong>Settings &gt; Purchases</strong>, tap <strong>Restore Purchases</strong> with the same Apple Account. Restoring or reinstalling doesn't restart the trial. If access is uncertain, try <strong>Retry Verification and Offers</strong> or restore instead of buying again.</p>
 
     <h2>Before connecting</h2>
-    <ul>
-      <li>Confirm the server hostname or IP address, SSH port, and username.</li>
-      <li>Choose password authentication or create/import an Ed25519 key on the Keys tab.</li>
-      <li>For a private-network host, allow Local Network access when iOS asks.</li>
-    </ul>
+    <ol>
+      <li>Confirm the hostname or IP address, SSH port (usually 22) and username. Make sure SSH is running.</li>
+      <li>Tap <strong>+</strong> on the host list. Choose <strong>SSH Host</strong> if a menu appears. Enter the details or use <strong>Add Nearby Computer</strong>. Allow Local Network access for discovery and connections on your local network.</li>
+      <li>Choose password or key authentication. In <strong>Keys</strong>, create an Ed25519 key or, on supported devices, a Secure Enclave key. You can import Ed25519, ECDSA or RSA keys (at least 2048 bits for RSA) in OpenSSH or unencrypted PEM format. Encrypted PEM is not supported. Authorize the public key on your server.</li>
+      <li>Tap <strong>Save</strong>, then tap the host to open Terminal. Check the host key before you start work.</li>
+    </ol>
 
     <h2>Host-key warnings</h2>
-    <p>On first connection, the app records the first key presented and displays its fingerprint. Verify that fingerprint with your server administrator; if it is unexpected, disconnect and clear trusted host keys in Settings. If a trusted key later changes, the app refuses the connection. Do not remove the old key until the new fingerprint has been independently confirmed.</p>
+    <p>Terminal trusts the first key it sees for a new host and displays its fingerprint. Check it independently with the server administrator. If it's unexpected, disconnect. If a trusted key changes, the app stops the connection. Verify the full new fingerprint independently before trusting it in Terminal. <strong>Settings &gt; Security &gt; Clear All Trusted Host Keys</strong> resets trust for every host, not just one.</p>
+
+    <h2>Screen Sharing</h2>
+    <p>Screen Sharing connects only to the SSH host's own loopback address (localhost). All screen traffic travels inside SSH. The SSH server must allow TCP forwarding to the screen port. You don't need to expose that port to the internet. Someone at the computer may see your work.</p>
+
+    <h3>Mac</h3>
+    <ol>
+      <li>On the Mac, open <strong>System Settings &gt; General &gt; Sharing</strong>. Turn on <strong>Remote Login</strong> for SSH and <strong>Screen Sharing</strong> for the desktop. Allow your account in both. If Remote Management is on, check with your administrator before changing it.</li>
+      <li>Save the Mac as an SSH host using your Mac account's short username. Connect in Terminal first and verify its host key.</li>
+      <li>In Native SSH, on the <strong>Terminal</strong> tab, choose <strong>+ &gt; Screen</strong>, select the SSH host and <strong>Mac</strong>, then save. The default port is 5900.</li>
+      <li>Tap the saved Screen. The first time, enter your Mac account password, even if you use an SSH key. To work in both views, choose <strong>Open Terminal Beside</strong> when available.</li>
+    </ol>
+    <p>In the viewer, tap the button beside the menu to cycle through <strong>Point</strong>, <strong>Right Click</strong> and <strong>Scroll</strong> for one finger. Use Command and Option as you would on the Mac. Open <strong>Zoom</strong> to enlarge part of the screen. Use <strong>Clipboard</strong> to send or get text.</p>
+    <p><strong>Remember on this device</strong> starts on. Turn it off before connecting if you do not want to save your Mac login password. To type a saved password, select the password field on the Mac first. In the viewer menu, choose <strong>Type Mac Password</strong>, then <strong>Type</strong> or <strong>Type and Return</strong> and authenticate on your device. The app can't tell which field is selected. In the wrong field, the password may appear as plain text. Type passwords with characters outside printable ASCII manually.</p>
+    <p><strong>Sleep Mac</strong> asks for confirmation, then sends a sleep command over SSH. Running work can pause and connections can close. Make sure you have a way to reach the Mac again.</p>
+
+    <h3>Linux and Windows</h3>
+    <p>Run SSH and a compatible VNC server on the same computer. Set VNC to listen only on localhost, preferably with a password. Use port 5900 for the default display or 5901 for display :1, or check the server's configured port. Windows Remote Desktop (RDP) is not VNC.</p>
+    <p>Connect in Terminal first and verify the host key. On the <strong>Terminal</strong> tab, choose <strong>+ &gt; Screen</strong>. Select the SSH host, choose <strong>Linux</strong> or <strong>Windows</strong>, enter the VNC port and save. Open the Screen and enter a separate VNC password when prompted. Classic VNC uses only the first eight bytes. Do not reuse your SSH password.</p>
+
+    <h2>Files, Mosh, forwarding and jump hosts</h2>
+    <ul>
+      <li><strong>Files:</strong> After verifying the host in Terminal, touch and hold it and choose <strong>Files</strong>. Tap a supported file to preview it. Search the current folder or tap the folder title for Places, Favorites and Recents. Queue uploads or downloads and check progress at the bottom. Open Files from an active terminal to use both views together on supported layouts. The server must allow SFTP for your account.</li>
+      <li><strong>Mosh:</strong> Edit a host and select <strong>Connection &gt; Mosh</strong>. Install <code>mosh-server</code> on the host and allow UDP ports 60000-61000. Mosh starts over SSH, then uses UDP. If the server lacks <code>mosh-server</code>, Native SSH falls back to SSH. Jump hosts and forwards use SSH.</li>
+      <li><strong>Port forwarding:</strong> Edit the host and open <strong>Forwards</strong>. Choose Local, Dynamic SOCKS5 or Remote and enter the ports and destination as needed. Other apps on your device can use local and SOCKS ports. Remote forwarding lets the server reach a port on your device. Use a trusted server. iOS may suspend forwards in the background.</li>
+      <li><strong>Jump hosts:</strong> Save the gateway as an SSH host and connect to it in Terminal first to verify its key. Edit the destination, choose the gateway under <strong>Jump Host</strong> and save. Verify each server's fingerprint.</li>
+    </ul>
+
+    <h2>iCloud sync</h2>
+    <p>Sync is off by default. On each device using the same Apple Account, open <strong>Settings &gt; Sync</strong> and turn on <strong>Sync with iCloud</strong>. It syncs host details, Mosh settings, jumps, forwards, Screens and terminal appearance. Add passwords and private keys separately on each device. Native SSH never syncs saved credentials.</p>
+    <p><strong>Snippets</strong> and <strong>Trusted Host Keys</strong> are separate options, both off by default. Keep secrets out of names and snippets. Turning sync off keeps both copies. To remove the cloud copy, turn sync off on all devices, then choose <strong>Settings &gt; Sync &gt; Delete iCloud Data</strong> and confirm. Local copies remain.</p>
+
+    <h2>Security and notifications</h2>
+    <ul>
+      <li>In <strong>Settings &gt; Security</strong>, turn on <strong>Require Face ID</strong> or <strong>Require Touch ID</strong> and choose <strong>Lock after</strong>. Devices without either may offer a passcode.</li>
+      <li>In <strong>Keys</strong>, choose <strong>Create Secure Enclave Key</strong> on supported devices. Authorize the public key on the server. The private key stays on this device. Keep another way to sign in before deleting or replacing a key.</li>
+      <li>In <strong>Session Actions</strong>, turn on <strong>Notify When Done</strong> and allow notifications. The app remembers your choice for that host. With SSH or Mosh, alerts work only for the short time the system keeps the app running after you leave it. Long jobs can finish without an alert. <strong>Shell prompt</strong> recognizes many custom prompts and uses OSC 133 when available. A prompt can go undetected. To check delivery, tap <strong>Send Test Notification</strong> and go to the Home Screen within three seconds. <strong>Include Last Line</strong> applies only to the current session. Leave it off to keep terminal output off the Lock Screen.</li>
+    </ul>
 
     <h2>Troubleshooting</h2>
     <ul>
-      <li><strong>Connection refused:</strong> verify the host, port, firewall, VPN, and that SSH is running.</li>
-      <li><strong>Authentication failed:</strong> verify the username, password, or that the displayed Ed25519 public key is authorized on the server.</li>
-      <li><strong>Private address unreachable:</strong> verify Wi-Fi/VPN routing and Local Network permission in iOS Settings.</li>
-      <li><strong>Changed host key:</strong> compare both fingerprints with the server administrator before reconnecting.</li>
+      <li><strong>Connection refused:</strong> Check the address, SSH port, firewall, VPN and SSH service.</li>
+      <li><strong>Authentication failed:</strong> Check the username, password or authorized public key.</li>
+      <li><strong>Private address unreachable:</strong> Check Wi-Fi, VPN routing and Local Network permission in device Settings.</li>
+      <li><strong>Changed host key:</strong> Compare the old and new fingerprints with your administrator before reconnecting.</li>
+      <li><strong>Terminal works but Screen doesn't:</strong> Check the sharing service, account permissions, loopback port and SSH forwarding policy. For a Mac, use the Mac login password, not the SSH key passphrase.</li>
+      <li><strong>Missing purchases:</strong> Restore with the original Apple Account. Contact us if access still looks wrong.</li>
     </ul>
 
     <h2>Contact</h2>
-    <p>Email <a href="mailto:alfredo@carranza.tech?subject=Native%20SSH%20Terminal%20Support">alfredo@carranza.tech</a>. Include the app version, iOS version, and the exact error text. Redact hostnames, usernames, IP addresses, and terminal output. Never send a password or private key. Support email is retained only as long as reasonably needed to answer and document the request; you may request deletion of the conversation.</p>
-
-    <p><a href="../privacy/">Privacy Policy</a></p>
+    <p>Email <a href="mailto:alfredo@carranza.tech?subject=Native%20SSH%20Terminal%20Support">alfredo@carranza.tech</a>. Include the app version, iOS or iPadOS version and exact error text. Redact hostnames, usernames, IP addresses, terminal output and screen contents. Never send passwords or private keys. We keep support email only as long as reasonably needed to answer and document the request. You may ask us to delete the conversation.</p>
+    <p><a href="https://alfredocarranza.github.io/native-ssh-terminal/privacy/">Privacy Policy</a></p>
   </main>
   <footer>© 2026 Carranza Technologies LLC</footer>
 </body>
