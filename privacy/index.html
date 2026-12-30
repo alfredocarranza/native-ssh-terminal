@@ -10,35 +10,60 @@
 <body>
   <main>
     <h1>Native SSH Terminal Privacy Policy</h1>
-    <p><strong>Effective date:</strong> November 16, 2026</p>
-    <p>Native SSH Terminal is published by Carranza Technologies LLC. We designed the app to connect your device directly to SSH servers you choose, without routing terminal traffic through a Carranza Technologies service.</p>
+    <p><strong>Effective date:</strong> December 29, 2026</p>
+    <p>This policy covers versions 1.2 and 1.3. Screen Sharing, Files, Mosh, port forwarding, jump hosts, iCloud sync, nearby discovery, command alerts, app lock and Secure Enclave keys need version 1.3. Some settings are in different places in version 1.2.</p>
+    <p>Carranza Technologies LLC publishes Native SSH Terminal. The App Store lists Alfredo Carranza as the seller. You connect to servers you choose. You don't need a Native SSH account, and we don't relay your sessions.</p>
 
     <h2>Data we collect</h2>
-    <p>Carranza Technologies does not collect personal data, terminal traffic, server addresses, usernames, passwords, private keys, usage analytics, advertising identifiers, or telemetry through Native SSH Terminal.</p>
+    <p>We don't collect personal data through the app, including server addresses, usernames, credentials, terminal traffic, files or screen contents. We don't track you or collect analytics, advertising identifiers or telemetry.</p>
+
+    <h2>Reports from Apple and website hosting</h2>
+    <p>If you share analytics with app developers in your device settings, Apple can give us crash reports and usage information. Apple also provides sales, download and refund reports. If you test through TestFlight, Apple shares crash logs, usage information and your feedback with us, which may include your name and email address. Our support and privacy pages use GitHub Pages. GitHub logs visitors' IP addresses for security.</p>
 
     <h2>Data stored on your device</h2>
-    <p>Saved-host metadata and trusted host-key fingerprints are stored in the app container with iOS file protection. Passwords and Ed25519 private keys are stored in the iOS Keychain.</p>
+    <p>The app stores host and Screen settings, your free host selection, its change date, recent host identifiers, trusted host keys, preferences and snippets in its local storage. Saved host and trust records use iOS file protection. Saved passwords and software private keys use the device Keychain. The Screen password form starts with <strong>Remember on this device</strong> turned on. Secure Enclave private keys stay inside the Secure Enclave. Files keeps folder paths, favorites and recent locations on this device. Previews and transfers can create temporary local copies. If you choose Upload from Photos, the app sends the photos or videos you select to your server. Copies you export remain where you save them. Paste history can include sensitive text. You can choose whether to keep it between launches in <strong>Settings &gt; Terminal</strong>.</p>
+    <p>Device backups, including iCloud Backup, can contain app data such as hosts, trusted keys and snippets even when Sync is off. Paste history is excluded. Saved passwords and private keys can't be restored to a different device.</p>
+
+    <h2>Optional iCloud sync</h2>
+    <p>Sync is off by default. If you enable <strong>Settings &gt; Sync &gt; Sync with iCloud</strong>, Apple stores the following in your private CloudKit database in iCloud. Carranza Technologies LLC cannot read that database.</p>
+    <ul>
+      <li>Host names, addresses, ports, usernames and sign-in methods.</li>
+      <li>Mosh settings, jump host and forwarding configurations, saved Screen connections and terminal appearance. A saved Screen is a connection profile, not a recording.</li>
+      <li>Record identifiers, change times and information about deletions to reconcile changes across devices.</li>
+      <li>Only if you enable <strong>Snippets</strong>: saved commands except those marked local only. Only if you enable <strong>Trusted Host Keys</strong>: public server keys used to check host identity. Both options start off. Synced trust can add missing keys, not replace existing ones.</li>
+    </ul>
+    <p>Native SSH never syncs saved passwords, private keys or Screen credentials. Sync doesn't include terminal output, desktop images, paste history, Places or transferred files. Text you type into a name or snippet may itself contain a secret. Don't put credentials there.</p>
 
     <h2>App Store purchases</h2>
-    <p>Apple processes trial acquisitions, purchases, and purchase restoration through the App Store. Native SSH Terminal uses StoreKit to obtain and verify transaction information on your device, including product and transaction identifiers, original acquisition dates, and revocation status, to determine connection access. The app does not send this transaction information to a Carranza Technologies LLC server. Restoring purchases checks Apple&#x27;s transaction records and does not reset the original trial start. Deleting a saved host, a key, or trusted-host records does not delete your App Store purchase history.</p>
+    <p>Apple processes trial acquisitions, purchases and restores. Native SSH uses StoreKit on your device to verify product and transaction identifiers, original acquisition dates and revocation status to determine access. We don't receive these records on our servers. The seven days run from your original trial acquisition. Restoring does not restart the trial. Deleting hosts, keys or trust records doesn't delete App Store purchase history.</p>
 
     <h2>Retention and deletion</h2>
-    <p>Saved-host metadata and its saved password remain until you delete that host. The default Ed25519 private key remains until you use Delete Key on the Keys tab. Trusted host keys are retained independently from saved hosts so the app can continue detecting unexpected key changes; use Settings &gt; Clear All Trusted Host Keys to remove every trust record. Clearing trust records causes the next connection to each server to be treated as first use. Deleting the app removes its container, while Keychain retention after uninstallation is controlled by iOS.</p>
+    <ul>
+      <li>Deleting a host in the app removes its local host record and requests removal of its saved SSH password. For a saved Screen password, touch and hold the saved Screen on the Terminal tab, open <strong>Screen Settings</strong> and choose <strong>Forget Saved Password</strong>. Use <strong>Delete Key</strong> in <strong>Keys</strong> to remove a private key. Cloud sync doesn't delete Keychain items. A remote deletion can leave a saved credential in the local Keychain. Remove saved credentials on each device before deleting the synced record.</li>
+      <li>Trusted keys are separate from saved hosts. <strong>Settings &gt; Security &gt; Clear All Trusted Host Keys</strong> removes local trust records. Without a saved or synced key, the next connection is treated as first use. <strong>Settings &gt; Terminal &gt; Clear Paste History</strong> clears the app's paste history.</li>
+      <li>Turning sync off leaves local and iCloud copies in place. To delete Native SSH records from iCloud, turn sync off on all devices, then select <strong>Settings &gt; Sync &gt; Delete iCloud Data</strong> and confirm. Local copies remain and can upload again if sync is on.</li>
+      <li>Deleting the app removes its container, not your iCloud records. iOS controls Keychain retention after uninstalling.</li>
+    </ul>
 
     <h2>Connections to servers you choose</h2>
-    <p>The app transmits SSH authentication data, commands, and terminal traffic directly to servers you configure. Those servers may log or process data according to policies set by their owners. Carranza Technologies does not control user-selected servers.</p>
+    <p>Your servers receive the authentication exchanges, commands, terminal traffic, file transfers and other data needed for the features you use. Jump hosts and port forwards route connections as you configure them. Mosh starts over SSH and then uses a separate encrypted UDP connection. Screen Sharing sends desktop and input traffic inside SSH to the SSH host's own loopback address. If you use <strong>Type Mac Password</strong>, the app sends your saved Mac password as keystrokes to the selected field after device authentication. It cannot verify that the field hides your password. <strong>Sleep Mac</strong> sends a command to the Mac over SSH. Server operators may process or log data under their own policies. We don't control those servers.</p>
 
     <h2>Clipboard and local network</h2>
-    <p>The app accesses the clipboard only when you copy, paste, or use terminal clipboard features. Local Network access is used only to connect to hosts you choose on your local network.</p>
+    <p>Native SSH uses the clipboard when you copy, paste or use terminal or Screen clipboard features. A program on your server can also write text to your device clipboard through the terminal without a tap. During a Screen connection, the remote computer can send clipboard text to the app. The app holds that text in memory and copies it to your device clipboard only when you choose <strong>Get from Mac</strong> or <strong>Get Clipboard</strong>.</p>
+    <p>Local Network permission lets the app discover nearby computers and connect to hosts on your network. Discovery results aren't sent to us.</p>
+
+    <h2>Notifications, Face ID and Touch ID</h2>
+    <p>With permission, the app can post local command notifications. The app remembers the alert setting for each host. Alerts hide details when app lock is on or protected data is unavailable. Otherwise, they can show a host name and, if you enable <strong>Include Last Line</strong> for the session, terminal text on the Lock Screen. We don't receive notification content. You can change notification permissions in device Settings.</p>
+    <p>If you enable app lock, use Type Mac Password or use a key that requires authentication, the device handles Face ID, Touch ID or passcode verification. The app receives the result, not your biometric data or device passcode.</p>
 
     <h2>Children</h2>
-    <p>The app is a general-purpose developer utility and does not knowingly collect data from children or anyone else.</p>
+    <p>Native SSH Terminal is a general-purpose developer utility. We don't knowingly collect data through the app from children or anyone else.</p>
 
     <h2>Changes</h2>
-    <p>If app capabilities or data practices change, this policy will be updated before those changes are released.</p>
+    <p>We'll update this policy before releasing changes that affect these practices.</p>
 
     <h2>Contact</h2>
-    <p>Questions may be sent to <a href="mailto:alfredo@carranza.tech">alfredo@carranza.tech</a>. Support email is processed by our email provider and retained only as long as reasonably needed to answer and document the request. You may request deletion of a support conversation. Please redact hostnames, usernames, IP addresses, terminal output, passwords, and private keys before sending email.</p>
+    <p>Email <a href="mailto:alfredo@carranza.tech">alfredo@carranza.tech</a>. Our email provider processes support messages. We retain them only as long as reasonably needed to answer and document the request. You may request deletion of a conversation. Redact hostnames, usernames, IP addresses, terminal output and screen contents. Never send passwords or private keys.</p>
   </main>
   <footer>© 2026 Carranza Technologies LLC</footer>
 </body>
